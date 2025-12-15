@@ -1,0 +1,76 @@
+HISTORY_FILE="hisory.txt"
+ 
+def show_history():
+        file=open(HISTORY_FILE,'r')
+        lines=file.readlines()
+        if len(lines)==0:
+            print("No history found")
+        else:
+            for line in reversed(lines):
+                 print(line.strip())
+        file.close()
+
+
+def clear_history():
+     file=open(HISTORY_FILE,'w')
+     file.close()
+     print("History cleared")
+
+def save_history(equation,result):
+     file=open(HISTORY_FILE,'a')
+     file.write(equation + "=" + str(result)+"\n")
+     file.close()
+
+def calculate(user_input):
+    parts=user_input.split()
+    if len(parts) !=3:
+        print("incorect input")     
+        return
+    num1=float(parts[0])
+    op=parts[1]
+    num2=float(parts[2])
+
+    if op=="+":
+        result=num1+num2
+    elif op=="-":
+        result=num1-num2
+    elif op=="*":
+        result=num1*num2
+    elif op=="/":
+        if num2==0:
+             print("g@*d fatt gaya")
+        result=num1/num2
+    else:
+         print("firse g@*d fatt gaya")
+         return
+
+    if int(result)==result:
+         resutl=int(result)
+         print("Result =", result)
+         save_history(user_input,result)
+
+
+def main():
+     print("-------------------SIMPLT CALCULATOR (type history, clear, exit)----------------")
+     while True:
+        user_input=input("enter +,-,*,/ or any other command")
+        if user_input=='exit':
+            print("byeebyee" )
+            break
+        
+        elif user_input=='history':
+              show_history()
+
+        elif user_input=="clear":
+              clear_history()
+        else:
+              calculate(user_input)
+        
+main()
+ 
+          
+    
+          
+
+
+
